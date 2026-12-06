@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Kenneth Zat, engenheiro eletrônico e desenvolvedor de hardware e firmware." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="./logo.png" />
   <title>Kenneth — Engenheiro de Hardware & Software</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -309,20 +312,6 @@
     /* PROJETOS */
     #projects { padding: 80px 0 40px; }
 
-    .proj-filters {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 2.5rem;
-    }
-    .proj-filter-btn {
-      font-family: var(--mono); font-size: 12px;
-      padding: 7px 18px; border-radius: 20px;
-      border: 1px solid var(--border); background: transparent;
-      color: var(--muted); cursor: pointer;
-      transition: all 0.2s; letter-spacing: 0.05em;
-    }
-    .proj-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .proj-filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-
     .proj-category { margin-bottom: 3rem; }
     .proj-category-title {
       font-family: var(--mono); font-size: 12px; color: var(--accent);
@@ -350,6 +339,7 @@
       display: flex; flex-direction: column;
     }
     .proj-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+    .proj-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .proj-card-img {
       width: 100%; height: 200px;
       background: #111;
@@ -388,8 +378,6 @@
     .proj-card-link:hover { color: var(--accent); }
     .proj-card-link i { font-size: 14px; }
 
-    /* esconder/mostrar por filtro */
-    .proj-category.hidden { display: none; }
 
     @media (max-width: 768px) {
       .proj-grid { grid-template-columns: 1fr; }
@@ -489,14 +477,13 @@
 <!-- NAV -->
 <nav>
   <span class="nav-logo">&gt; Kenneth Zat</span>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="nav-links">
     <li><a href="#hero" onclick="closeMenu()">Início</a></li>
     <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
     <li><a href="#projects" onclick="closeMenu()">Projetos</a></li>
-    <li><a href="#hardware" onclick="closeMenu()">Hardware</a></li>
     <li><a href="#about" onclick="closeMenu()">Sobre</a></li>
     <li><a href="#contact" onclick="closeMenu()">Contato</a></li>
   </ul>
@@ -505,12 +492,17 @@
   const toggle = document.getElementById('nav-toggle');
   const navLinks = document.getElementById('nav-links');
   toggle.addEventListener('click', () => {
-    toggle.classList.toggle('open');
-    navLinks.classList.toggle('open');
+    const isOpen = !navLinks.classList.contains('open');
+    toggle.classList.toggle('open', isOpen);
+    navLinks.classList.toggle('open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
   });
   function closeMenu() {
     toggle.classList.remove('open');
     navLinks.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Abrir menu');
   }
 </script>
 
@@ -807,15 +799,8 @@
     <p class="sec-eyebrow">// 02 — projetos</p>
     <h2 class="sec-title">Projetos</h2>
 
-    <!-- FILTROS -->
-    <div class="proj-filters">
-      <button class="proj-filter-btn active" onclick="filterProj('all', event)">Todos</button>
-      <button class="proj-filter-btn" onclick="filterProj('pcb', event)">Layout PCB</button>
-      <button class="proj-filter-btn" onclick="filterProj('firmware', event)">Firmware</button>
-    </div>
-
     <!-- LAYOUT PCB -->
-    <div class="proj-category" data-cat="pcb" id="cat-pcb">
+    <div class="proj-category">
       <div class="proj-category-title">⚡ Layout PCB</div>
 
       <!-- SUB: Arduino -->
@@ -823,9 +808,9 @@
         <div class="proj-subcategory-title">// Arduino</div>
         <div class="proj-grid">
 
-          <div class="proj-card" onclick="openModal('zatino')" style="cursor:pointer;">
+          <div class="proj-card" onclick="openModal('zatino', this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('zatino', this); }" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-zatino" aria-label="Ver detalhes de ZATINO V2 SMD" style="cursor:pointer;">
             <div class="proj-card-img">
-              <img src="https://raw.githubusercontent.com/zatelectronic/zatelectronic.github.io/main/2.png" alt="ZATINO V2 SMD" />
+              <img src="./2.png" alt="ZATINO V2 SMD" />
             </div>
             <div class="proj-card-body">
               <div class="proj-card-title">ZATINO V2 SMD</div>
@@ -842,9 +827,9 @@
             </div>
           </div>
 
-          <div class="proj-card" onclick="openModal('zatino-pth')" style="cursor:pointer;">
+          <div class="proj-card" onclick="openModal('zatino-pth', this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('zatino-pth', this); }" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-zatino-pth" aria-label="Ver detalhes de ZATINO V2 PTH" style="cursor:pointer;">
             <div class="proj-card-img">
-              <img src="https://raw.githubusercontent.com/zatelectronic/zatelectronic.github.io/main/1.jpeg" alt="ZATINO V2 PTH" />
+              <img src="./1.jpeg" alt="ZATINO V2 PTH" />
             </div>
             <div class="proj-card-body">
               <div class="proj-card-title">ZATINO V2 PTH</div>
@@ -865,61 +850,14 @@
       </div>
     </div><!-- fim PCB -->
 
-    <!-- FIRMWARE -->
-    <div class="proj-category" data-cat="firmware" id="cat-firmware">
-      <div class="proj-category-title">🔌 Firmware</div>
-
-      <!-- SUB: Arduino -->
-      <div class="proj-subcategory">
-        <div class="proj-subcategory-title">// Arduino</div>
-      </div>
-
-      <!-- SUB: ESP32 -->
-      <div class="proj-subcategory">
-        <div class="proj-subcategory-title">// ESP32</div>
-      </div>
-
-      <!-- SUB: STM32 -->
-      <div class="proj-subcategory">
-        <div class="proj-subcategory-title">// STM32</div>
-      </div>
-
-      <!-- SUB: Raspberry Pi -->
-      <div class="proj-subcategory">
-        <div class="proj-subcategory-title">// Raspberry Pi</div>
-      </div>
-
-    </div><!-- fim Firmware -->
-
   </div>
 
-  <script>
-    function filterProj(cat, event) {
-      document.querySelectorAll('.proj-filter-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      document.querySelectorAll('.proj-category').forEach(el => {
-        if (cat === 'all' || el.dataset.cat === cat) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-    }
-  </script>
-</section>
-
-<!-- HARDWARE -->
-<section id="hardware">
-  <div class="container">
-    <p class="sec-eyebrow">// 03 — hardware</p>
-    <h2 class="sec-title">Hardware</h2>
-  </div>
 </section>
 
 <!-- SOBRE -->
 <section id="about">
   <div class="container">
-    <p class="sec-eyebrow">// 04 — sobre</p>
+    <p class="sec-eyebrow">// 03 — sobre</p>
     <h2 class="sec-title">Sobre mim</h2>
 
     <div class="about-grid">
@@ -1043,7 +981,7 @@
 <!-- CONTATO -->
 <section id="contact">
   <div class="container">
-    <p class="sec-eyebrow">// 05 — contato</p>
+    <p class="sec-eyebrow">// 04 — contato</p>
     <h2 class="contact-title">Onde me encontrar</h2>
     <p class="contact-sub">Aberto a colaborações em projetos de hardware, PCB e firmware.</p>
     <div class="contact-grid">
@@ -1149,15 +1087,15 @@
 </footer>
 
 <!-- MODAL ZATINO V2 SMD -->
-<div class="modal-overlay" id="modal-zatino" onclick="closeModalOutside(event)">
-  <div class="modal-box">
+<div class="modal-overlay" id="modal-zatino" aria-hidden="true" onclick="closeModalOutside(event)">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-zatino-title">
     <div class="modal-img">
-      <img src="https://raw.githubusercontent.com/zatelectronic/zatelectronic.github.io/main/2.png" alt="ZATINO V2 SMD" />
+      <img src="./2.png" alt="ZATINO V2 SMD" />
     </div>
     <div class="modal-body">
       <div class="modal-header">
-        <div class="modal-title">ZATINO V2 SMD</div>
-        <button class="modal-close" onclick="closeModal('zatino')">✕</button>
+        <div class="modal-title" id="modal-zatino-title">ZATINO V2 SMD</div>
+        <button type="button" class="modal-close" aria-label="Fechar detalhes do ZATINO V2 SMD" onclick="closeModal('zatino')">✕</button>
       </div>
       <div class="modal-tags">
         <span class="proj-tag accent">KiCad</span>
@@ -1197,18 +1135,16 @@
 </div>
 
 <script>
-  function copyLink(url, btn) {
-    navigator.clipboard.writeText(url).then(() => {
-      const original = btn.innerHTML;
-      btn.innerHTML = '✅ Copiado!';
-      btn.style.borderColor = '#56d18a';
-      btn.style.color = '#56d18a';
-      setTimeout(() => {
-        btn.innerHTML = original;
-        btn.style.borderColor = '';
-        btn.style.color = '';
-      }, 2000);
-    });
+  async function copyLink(url, btn) {
+    const original = btn.innerHTML;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(url);
+      btn.textContent = '✅ Copiado!';
+    } catch {
+      btn.textContent = 'Não foi possível copiar';
+    }
+    setTimeout(() => { btn.innerHTML = original; }, 2000);
   }
   function openGitHub(url) {
     const a = document.createElement('a');
@@ -1219,40 +1155,63 @@
     a.click();
     document.body.removeChild(a);
   }
-  function openModal(id) {
-    document.getElementById('modal-' + id).classList.add('open');
+  let modalTrigger = null;
+  function openModal(id, trigger) {
+    const overlay = document.getElementById('modal-' + id);
+    if (!overlay) return;
+    modalTrigger = trigger || document.activeElement;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    overlay.querySelector('.modal-close')?.focus();
   }
   function closeModal(id) {
-    document.getElementById('modal-' + id).classList.remove('open');
+    const overlay = document.getElementById('modal-' + id);
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    modalTrigger?.focus();
+    modalTrigger = null;
   }
   function closeModalOutside(e) {
     if (e.target.classList.contains('modal-overlay')) {
-      e.target.classList.remove('open');
-      document.body.style.overflow = '';
+      closeModal(e.currentTarget.id.replace('modal-', ''));
     }
   }
   document.addEventListener('keydown', e => {
+    const overlay = document.querySelector('.modal-overlay.open');
+    if (!overlay) return;
     if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-overlay.open').forEach(m => {
-        m.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      closeModal(overlay.id.replace('modal-', ''));
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = [...overlay.querySelectorAll('a[href], button:not([disabled])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 </script>
 
 <!-- MODAL ZATINO V2 PTH -->
-<div class="modal-overlay" id="modal-zatino-pth" onclick="closeModalOutside(event)">
-  <div class="modal-box">
+<div class="modal-overlay" id="modal-zatino-pth" aria-hidden="true" onclick="closeModalOutside(event)">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-zatino-pth-title">
     <div class="modal-img">
-      <img src="https://raw.githubusercontent.com/zatelectronic/zatelectronic.github.io/main/1.jpeg" alt="ZATINO V2 PTH" />
+      <img src="./1.jpeg" alt="ZATINO V2 PTH" />
     </div>
     <div class="modal-body">
       <div class="modal-header">
-        <div class="modal-title">ZATINO V2 PTH</div>
-        <button class="modal-close" onclick="closeModal('zatino-pth')">✕</button>
+        <div class="modal-title" id="modal-zatino-pth-title">ZATINO V2 PTH</div>
+        <button type="button" class="modal-close" aria-label="Fechar detalhes do ZATINO V2 PTH" onclick="closeModal('zatino-pth')">✕</button>
       </div>
       <div class="modal-tags">
         <span class="proj-tag accent">KiCad</span>
